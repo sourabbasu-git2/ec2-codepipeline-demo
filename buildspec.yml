@@ -1,16 +1,22 @@
 version: 0.2
 
 phases:
+  install:
+    runtime-versions:
+      java: corretto17
   build:
     commands:
-      - test -f index.html
-      - test -f appspec.yml
-      - test -f scripts/restart_httpd.sh
-      - chmod +x scripts/restart_httpd.sh
+      - mvn -B clean verify
+      - test -f target/kafka-learning.jar
+      - chmod +x scripts/*.sh
 
 artifacts:
   files:
+    - target/kafka-learning.jar
     - appspec.yml
-    - index.html
-    - scripts/restart_httpd.sh
+    - deployment/kafka-learning.service
+    - scripts/prepare_application.sh
+    - scripts/stop_application.sh
+    - scripts/start_application.sh
+    - scripts/validate_application.sh
   discard-paths: no

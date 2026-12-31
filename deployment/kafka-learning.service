@@ -1,0 +1,16 @@
+[Unit]
+Description=Kafka Learning Spring Boot application
+After=network.target
+
+[Service]
+Type=simple
+User=springboot
+WorkingDirectory=/opt/kafka-learning
+ExecStart=/usr/bin/java -jar /opt/kafka-learning/kafka-learning.jar
+Environment=SERVER_PORT=8080
+Restart=on-failure
+RestartSec=5
+SuccessExitStatus=143
+
+[Install]
+WantedBy=multi-user.target
